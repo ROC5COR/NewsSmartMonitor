@@ -1,0 +1,163 @@
+# News Smart Monitor — Configuration
+
+ingestion:
+  interval_minutes: 15          # How often to fetch new articles
+  max_articles_per_source: 100  # Max articles fetched per run per source
+  time_window_hours: 48         # Lookback window for deduplication
+
+sources:
+  - name: "Google News - Top Stories"
+    url: "https://news.google.com/rss"
+    enabled: true
+  - name: "Google News - World"
+    url: "https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB"
+    enabled: true
+  - name: "Google News - Technology"
+    url: "https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB"
+    enabled: true
+  - name: "Google News - Business"
+    url: "https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRxTlhZU0FtVnVHZ0pWVXlnQVAB"
+    enabled: true
+  - name: "Reuters"
+    url: "https://feeds.reuters.com/reuters/topNews"
+    enabled: false
+  - name: "BBC News"
+    url: "https://feeds.bbci.co.uk/news/rss.xml"
+    enabled: false
+
+clustering:
+  similarity_threshold: 0.25    # Cosine similarity threshold to merge articles
+  time_window_hours: 24         # Articles clustered only within this window
+  min_cluster_size: 2           # Min articles to form a named cluster
+
+classification:
+  # Add or remove keywords per category
+  keywords:
+    Geopolitics:
+      - war
+      - peace
+      - sanction
+      - treaty
+      - nato
+      - united nations
+      - diplomacy
+      - foreign policy
+      - conflict
+      - occupation
+      - invasion
+      - ceasefire
+      - sovereignty
+      - bilateral
+      - multilateral
+      - embassy
+      - referendum
+      - coup
+      - regime
+    Defense:
+      - military
+      - missile
+      - army
+      - navy
+      - air force
+      - weapon
+      - drone
+      - fighter jet
+      - nuclear
+      - ammunition
+      - artillery
+      - battalion
+      - defense
+      - pentagon
+      - troops
+      - soldier
+      - bomb
+      - airstrike
+      - warship
+      - submarine
+    Cybersecurity:
+      - hack
+      - cyber
+      - ransomware
+      - breach
+      - malware
+      - phishing
+      - vulnerability
+      - exploit
+      - zero-day
+      - data leak
+      - ddos
+      - botnet
+      - encryption
+      - firewall
+      - intrusion
+      - spyware
+      - backdoor
+    "Energy & Commodities":
+      - oil
+      - gas
+      - energy
+      - crude
+      - opec
+      - pipeline
+      - refinery
+      - natural gas
+      - coal
+      - renewable
+      - solar
+      - wind power
+      - commodity
+      - barrel
+      - lng
+      - fuel
+      - electricity
+    "Financial Instability":
+      - inflation
+      - recession
+      - bank
+      - debt
+      - market crash
+      - interest rate
+      - federal reserve
+      - currency
+      - bankruptcy
+      - stock market
+      - gdp
+      - unemployment
+      - economic crisis
+      - bond
+      - hedge fund
+      - liquidity
+      - default
+      - imf
+      - world bank
+
+analysis:
+  spike_threshold: 2.5          # Z-score threshold to flag a keyword spike
+  trend_window_hours: 24        # Window for trend computation
+  min_keyword_length: 4         # Ignore short words in frequency analysis
+  stopwords_extra:              # Domain-specific stopwords
+    - says
+    - said
+    - report
+    - reported
+    - sources
+    - officials
+
+llm:
+  enabled: false                # Set to true to enable LLM features
+  endpoint: "http://localhost:11434/api/generate"  # e.g., Ollama
+  model: "llama3"
+  timeout_seconds: 60
+  max_tokens: 512
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:8000"
+    - "http://127.0.0.1:8000"
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+database:
+  path: "data/newsmonitor.db"

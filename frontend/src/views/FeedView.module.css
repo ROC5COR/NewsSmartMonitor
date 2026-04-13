@@ -1,0 +1,14 @@
+.view { padding: 20px; overflow-y: auto; flex: 1; }
+.title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}

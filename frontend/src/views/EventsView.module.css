@@ -1,0 +1,10 @@
+.view { padding: 20px; overflow-y: auto; flex: 1; }
+.title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+}
